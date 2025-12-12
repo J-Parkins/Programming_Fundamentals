@@ -1,0 +1,251 @@
+Programming Fundamentals Final Project
+
+1. Your program must take in at least one input from the user.
+
+2. Your program must use some sort of complex decision construct such as a nested IF statement or a Switch statement.
+
+3. Your program must use some sort of loop that you write.
+
+4. Your program must use functions to organize its processing steps and separate processing from input and output. 
+
+5. Your program must display some sort of output that uses the input.
+
+1.You must provide a problem statement - a summary just like the ones you&#39;ve seen in all the assignments we&#39;ve done
+in class every week. This should describe your program&#39;s purpose and what it will do. (10pts)
+
+2. You must identify the nouns and verbs in the problem statement just like you&#39;ve done before. (5pts)
+
+3. You must create a defining diagram filled out appropriately with the inputs, processing steps, and outputs. (5pts)
+
+4. You must create pseudocode of your program. The pseudocode must contain the actual algorithms and steps your
+program will contain. Be specific. (5pts)
+
+5. You must create at least 4 test plans with expected outputs and actual outputs. (5 pts)
+
+
+Final Problem Statement: This program will track score and putting percentage across a round of disc golf.
+The program will prompt the user to begin the round, enter the par at the beginning of each hole, and use a loop
+to ask the user how far they are from the hole until the user enters 0. Upon the user entering 0 as the distance 
+from the hole the loop will end and the program will prompt the user to enter either the par for the next hole or
+"finish" to end the round and display the score for each hole. The program should also display the percentage of 
+putts made at the end of the round, this will be done by counting each throw within 33ft of the basket(this is 
+known as circle one and is the range within which a throw is considered a putt) the total number of holes played 
+will then be divided by the number of throws within circle one to determine the made putt percentage.
+
+Nouns: par, hole, distance from hole, putt percentage
+
+Verbs: prompt, enter, count, divide, display
+
+
+
+Defining Diagram:
+Inputs:
+  holePar, distanceToHole
+
+Processing:
+  prompt user to begin round
+  loop to prompt for hole pars and end round
+    prompt for holePar
+    loop counting throws per hole
+      prompt for distanceToHole
+      loop counting throws within 33 feet of the basket
+  divide number of holes by total throws within 33 feet of the basket
+  display holePar, holeScore, roundPar, roundScore, and puttPercentage
+
+Outputs:
+  holePar
+  holeScore
+  roundPar
+  roundScore
+  puttPercentage
+
+
+
+
+Solution Algorithm:
+DiscGolfScoreTracker
+  initialize userInput
+  initialize holePar as array
+  initialize holeScore as array
+  initialize distanceToHole to 0
+  initialize strokeCount to 0
+  initialize continueRound as true
+  initialize holeCount to 1
+  initialize puttCount to 0
+  initialize puttPercentage to 0
+  initialize coursePar to 0
+  initialize courseScore to 0
+  initialize congratsMessage
+  initialize puttsPlural
+  initialize index
+  
+  WHILE continueRound is true
+    prompt user for userInput with "Enter the par for hole " + holeCount + ' or "finish" to end the round'
+    IF userInput equals "finish"
+      set continueRound to false
+    ELSE 
+      set strokeCount to 0
+      DO
+        prompt for distanceToHole with "How far from the basket are you in feet?"
+        convert distanceToHole
+        increment strokeCount by 1
+        IF distanceToHole is less than or equal to 33 and is greater than 0
+          increment puttCount by 1
+        END IF
+      WHILE distanceToHole is greater than 0
+      convert userInput
+      push userInput into holePar array
+      push strokeCount into holeScore array
+      increment holeCount by 1
+    END IF
+  END WHILE
+  
+  subtract one from holeCount
+  puttPercentage equals (holeCount divided by puttCount) times 100
+  FOR (var index=0; index < holePar.length; index++)
+    add holePar[index] to coursePar
+  END FOR
+  FOR (var index=0; index < holeScore.length; index++)
+    add holeScore[index] to courseScore
+  END FOR
+  
+  IF courseScore is less than coursePar
+    congratsMessage equals "Congrats on a great game!"
+  ELSE IF courseScore is greater than coursePar
+    congratsMessage equals "This must be a tough course"
+  ELSE 
+    congratsMessage equals "You made the course par!"
+    
+  if holeCount equals 1 ? puttsPlural equals putt : puttsPlural equals putts
+  
+  display "The course par is " + coursePar
+  display "You shot a " + courseScore
+  display congratsMessage
+  display each hole and score using for loops to write out the arrays
+  display "You made " + holeCount + " " + puttsPlural + " out of " + puttCount + " for a putting percentage of " + puttPercentage + "%"
+
+
+
+Test Cases
+Variables: userInput
+
+Test 1:
+  Input variables: 3, 50, 2, 0, finish
+  
+  Expected output:
+    The course par is 3
+    You shot a 3 stroke game
+    You made the course par!
+    Hole 1 par 3: 3 strokes
+    You made 1 putt out of 1 for a putting percentage of 100%
+  
+  Actual output:
+    The course par is 3
+    You shot a 3 stroke game
+    You made the course par!
+    
+    Hole 1 par 3: 3 strokes
+    
+    You made 1 putts out of 1 for a putting percentage of 100%
+
+Test 2:
+  Input variables: 
+    3, 60, 20, 12, 0
+    3, 100, 40, 8, 0
+    3, 16, 0
+    3, 34, 2, 0
+    3, 45, 19, 3, 0, finish
+  
+  Expected output:
+    The course par is 15
+    You shot a 17 stroke game
+    This must be a hard course
+    Hole 1 par 3: 4 strokes
+    Hole 2 par 3: 4 strokes
+    Hole 3 par 3: 2 strokes
+    Hole 4 par 3: 3 strokes
+    Hole 5 par 3: 4 strokes
+    You made 5 putts out of 7 for a putting percentage of 71.43%
+  
+  Actual output:
+    The course par is 15
+    You shot a 17 stroke game
+    This must be a hard course
+    
+    Hole 1 par 3: 4 strokes
+    Hole 2 par 3: 4 strokes
+    Hole 3 par 3: 2 strokes
+    Hole 4 par 3: 3 strokes
+    Hole 5 par 3: 4 strokes
+    
+    You made 5 putts out of 7 for a putting percentage of 71.43%
+
+Test 3:
+  Input variables:
+    3, 50, 15, 0
+    3, 80, 30, 8, 0
+    3, 5, 0
+    3, 22, 0
+    3, 40, 3, 0
+    3, 18, 0
+    3, 45, 0
+    3, 20, 5, 0
+    3, 14, 0, finish
+  
+  Expected output:
+    The course par is 27
+    You shot a 23 stroke game
+    Congrats on the great game!
+    Hole 1 par 3: 3 strokes
+    Hole 2 par 3: 4 strokes
+    Hole 3 par 3: 2 strokes
+    Hole 4 par 3: 2 strokes
+    Hole 5 par 3: 3 strokes
+    Hole 6 par 3: 2 strokes
+    Hole 7 par 3: 2 strokes
+    Hole 8 par 3: 3 strokes
+    Hole 9 par 3: 2 strokes
+    You made 9 putts out of 11 for a putting percentage of 81.82%
+  
+  Actual output:
+    The course par is 27
+    You shot a 23 stroke game
+    Congrats on the great game!
+    
+    Hole 1 par 3: 3 strokes
+    Hole 2 par 3: 4 strokes
+    Hole 3 par 3: 2 strokes
+    Hole 4 par 3: 2 strokes
+    Hole 5 par 3: 3 strokes
+    Hole 6 par 3: 2 strokes
+    Hole 7 par 3: 2 strokes
+    Hole 8 par 3: 3 strokes
+    Hole 9 par 3: 2 strokes
+    
+    You made 9 putts out of 10 for a putting percentage of 90.00%
+
+Test 4:
+  Input variables:
+    3, 0
+    4, 120, 33, 2, 0
+    3, 40, 10, 0, finish
+  
+  Expected output:
+    The course par is 10
+    You shot a 8 stroke game
+    Congrats on the great game!
+    Hole 1 par 3: 1 strokes
+    Hole 2 par 4: 4 strokes
+    Hole 3 par 3: 3 strokes
+    You made 3 putts out of 3 for a putting percentage of 100%
+  
+  Actual output:
+    The course par is 10
+    You shot a 8 stroke game
+    Congrats on the great game!
+    
+    Hole 1 par 3: 1 strokes
+    Hole 2 par 4: 4 strokes
+    Hole 3 par 3: 3 strokes
+    
+    You made 3 putts out of 3 for a putting percentage of 100%
